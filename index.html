@@ -1,111 +1,21 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<!-- MONETAG INTEGRATION: After your site is approved and you create an ad zone, paste the EXACT ad tag from your Monetag dashboard here (inside <head>). Do not use a made-up zone ID. -->
-<!-- MONETAG_AD_TAG_START -->
-<!-- Paste your Monetag-generated script tag below this line. Ads remain disabled until you add it. -->
-<!-- MONETAG_AD_TAG_END -->
-<title>New Year Gift 2027 | Demo</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<title>BSES Gift 2027</title>
 <style>
-:root{--gold:#f5c451;--bg:#0b1020;--card:#151d33;--muted:#aab4ca;--green:#22c55e}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#fff;background:radial-gradient(circle at 50% 0,#28365e 0,#111a31 38%,#090e1c 100%);display:flex;justify-content:center;padding:22px 14px}
-.wrap{width:100%;max-width:520px}.top{text-align:center;margin:10px 0 20px}.tag{display:inline-block;padding:6px 12px;border:1px solid #9b7a36;border-radius:30px;color:#ffdb83;font-size:12px;letter-spacing:.4px}.top h1{font-size:clamp(28px,8vw,40px);margin:12px 0 5px;color:var(--gold)}.top p{margin:0;color:var(--muted);font-size:14px}
-.card{background:linear-gradient(145deg,rgba(30,42,70,.97),rgba(18,26,46,.98));border:1px solid #34415e;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0006;margin-bottom:15px}
-label{display:block;font-size:14px;margin-bottom:8px;color:#e5eaf5}input{width:100%;padding:15px;border-radius:12px;border:1px solid #4b5874;background:#0c1427;color:#fff;font-size:16px;outline:none}input:focus{border-color:var(--gold)}
-button{width:100%;border:0;border-radius:12px;padding:14px 16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;background:linear-gradient(90deg,#f7cf70,#e6a92d);color:#231807}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#1b8e50;color:white}.ghost{background:#27344f;color:#fff;border:1px solid #43516e}
-.gift{text-align:center;display:none}.gift.show{display:block;animation:pop .5s ease}.gift-icon{font-size:82px;line-height:1.3;filter:drop-shadow(0 8px 14px #0008)}.gift h2{color:var(--gold);margin:6px 0}.gift-name{font-size:22px;font-weight:800}.demo-note{font-size:12px;color:#f4d58a;background:#49391c;border:1px solid #80652d;padding:9px;border-radius:9px;margin-top:13px}
-.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}.track{height:10px;background:#35415a;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#16a34a,#86efac);transition:width .3s}
-.small{font-size:12px;color:var(--muted);line-height:1.6}.share-url{font-size:12px;overflow-wrap:anywhere;background:#0b1428;border:1px solid #34415e;padding:10px;border-radius:9px;color:#cbd5e1;margin-top:10px}.hidden{display:none}.footer{text-align:center;color:#8290aa;font-size:11px;padding:8px 10px 22px}
-@keyframes pop{0%{transform:scale(.75);opacity:0}75%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <header class="top">
-    <span class="tag">✨ NEW YEAR SPECIAL • 2027</span>
-    <h1>🎁 Gift Surprise</h1>
-    <p>अपना नाम लिखें और अपना डेमो गिफ्ट देखें!</p>
-  </header>
-
-  <section class="card" id="entry">
-    <label for="name">आपका नाम</label>
-    <input id="name" maxlength="40" placeholder="यहाँ अपना नाम लिखें" autocomplete="name">
-    <button id="openBtn">मेरा गिफ्ट खोलें 🎁</button>
-    <p class="small">यह मनोरंजन के लिए बनाया गया डेमो है। यहाँ कोई वास्तविक इनाम या नकद राशि नहीं दी जाती।</p>
-  </section>
-
-  <section class="card gift" id="gift">
-    <div class="gift-icon" id="giftIcon">🎁</div>
-    <h2>बधाई हो!</h2>
-    <div class="gift-name" id="giftName"></div>
-    <p>आपका सरप्राइज गिफ्ट:</p>
-    <div style="font-size:25px;font-weight:800;color:#ffe09a" id="prize"></div>
-    <div class="demo-note">DEMO GIFT — केवल मज़े के लिए, कोई वास्तविक रिवॉर्ड नहीं।</div>
-  </section>
-
-  <section class="card" id="shareCard">
-    <h3 style="margin:0 0 8px;color:#ffdb83">🔓 डेमो गिफ्ट अनलॉक चैलेंज</h3>
-    <p class="small">अपना निमंत्रण लिंक दोस्तों के साथ शेयर करें। इस प्रोटोटाइप में शेयर काउंट वास्तविक रूप से सत्यापित नहीं होता।</p>
-    <div class="progress-head"><span>डेमो प्रगति</span><strong id="count">0 / 10</strong></div>
-    <div class="track"><div class="bar" id="bar"></div></div>
-    <button class="secondary" id="shareBtn">WhatsApp पर शेयर करें</button>
-    <button class="ghost" id="copyBtn">लिंक कॉपी करें</button>
-    <div class="share-url" id="shareUrl"></div>
-    <p class="small">ध्यान दें: सिर्फ शेयर बटन दबाने से काउंट नहीं बढ़ता। असली 10 यूनिक विजिटर्स की गिनती के लिए सर्वर/डेटाबेस और रेफरल वेरिफिकेशन जोड़ना होगा।</p>
-    <button class="ghost" id="resetBtn">डेमो फिर से शुरू करें</button>
-  </section>
-  <footer class="footer">Demo project • No real prizes • Ads, if enabled, are provided by a third-party ad network.</footer>
-</main>
-<script>
-const gifts = [
-  {icon:"🎧", prize:"म्यूजिक सरप्राइज"},
-  {icon:"⌚", prize:"स्मार्ट वॉच सरप्राइज"},
-  {icon:"🎮", prize:"गेमिंग सरप्राइज"},
-  {icon:"🎉", prize:"स्पेशल न्यू ईयर सरप्राइज"},
-  {icon:"🎁", prize:"मिस्ट्री गिफ्ट"}
-];
-const $ = id => document.getElementById(id);
-let currentName = "";
-let inviteLink = "";
-function makeLink(){
-  const url = new URL(location.href);
-  if(currentName) url.searchParams.set("ref", currentName.trim().toLowerCase().replace(/\s+/g,"-").slice(0,30));
-  return url.toString();
-}
-$("openBtn").addEventListener("click",()=>{
-  const name = $("name").value.trim();
-  if(!name){$("name").focus();alert("कृपया अपना नाम लिखें।");return;}
-  currentName=name;
-  const gift=gifts[Math.floor(Math.random()*gifts.length)];
-  $("giftIcon").textContent=gift.icon;
-  $("giftName").textContent=name+" जी";
-  $("prize").textContent=gift.prize;
-  $("gift").classList.remove("show");void $("gift").offsetWidth;$("gift").classList.add("show");
-  $("gift").scrollIntoView({behavior:"smooth",block:"nearest"});
-  inviteLink=makeLink();$("shareUrl").textContent=inviteLink;
-});
-function ensureLink(){
-  if(!inviteLink){inviteLink=makeLink();$("shareUrl").textContent=inviteLink;}
-  return inviteLink;
-}
-$("shareBtn").addEventListener("click",()=>{
-  const link=ensureLink();
-  const message=`मैंने New Year Gift Demo देखा! आप भी अपना डेमो गिफ्ट देखें: ${link}`;
-  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank","noopener");
-});
-$("copyBtn").addEventListener("click",async()=>{
-  const link=ensureLink();
-  try{await navigator.clipboard.writeText(link);$("copyBtn").textContent="कॉपी हो गया ✓";}
-  catch(e){prompt("इस लिंक को कॉपी करें:",link);}
-});
-$("resetBtn").addEventListener("click",()=>{
-  $("name").value="";$("gift").classList.remove("show");$("shareUrl").textContent=location.href;
-  currentName="";inviteLink="";window.scrollTo({top:0,behavior:"smooth"});
-});
-$("shareUrl").textContent=location.href;
-</script>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;padding:24px 14px;min-height:100vh;background:radial-gradient(circle at top,#34456f,#111a31 52%,#080d19);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:#fff;display:flex;justify-content:center}.wrap{width:100%;max-width:520px}.head{text-align:center;margin:12px 0 22px}.tag{display:inline-block;border:1px solid #bd974a;border-radius:30px;padding:6px 13px;color:#ffdf91;font-size:12px}.head h1{color:#ffd36b;font-size:clamp(29px,8vw,40px);margin:13px 0 5px}.head p{color:#c1cbe0;margin:0;font-size:14px}.card{background:linear-gradient(145deg,#202e4c,#141e35);border:1px solid #405071;border-radius:22px;padding:22px;margin-bottom:15px;box-shadow:0 16px 45px #0005}label{display:block;margin-bottom:8px;font-size:14px}input{width:100%;padding:15px;border-radius:12px;border:1px solid #536482;background:#0b1428;color:white;font-size:16px}button{width:100%;padding:14px;border:0;border-radius:12px;margin-top:12px;font-size:16px;font-weight:700;background:linear-gradient(90deg,#ffdc82,#eeb33e);color:#271b05}button.alt{background:#168a50;color:white}button.dark{background:#293957;border:1px solid #536482;color:#fff}.gift{display:none;text-align:center}.gift.visible{display:block;animation:appear .45s ease}.emoji{font-size:82px}.gift h2{color:#ffda7c;margin:4px 0}.giftText{font-size:19px;line-height:1.6}.pill{display:inline-block;background:#164b35;color:#a7f3c5;border:1px solid #27875b;border-radius:30px;padding:7px 12px;font-size:12px;margin-top:12px}.sharelink{overflow-wrap:anywhere;color:#c7d2e5;background:#0b1428;padding:10px;border-radius:9px;font-size:12px}.note{font-size:12px;color:#b8c3d8;line-height:1.6}.foot{text-align:center;color:#8795ae;font-size:11px;padding:8px 5px 24px}@keyframes appear{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+</style></head><body><main class="wrap">
+<header class="head"><span class="tag">✨ BSES GIFT • 2027</span><h1>🎁 BSES GIFT में आपका स्वागत है!</h1><p>अपना नाम लिखें और अपना खास डिजिटल सरप्राइज पाएं।</p></header>
+<section class="card"><label for="personName">अपना नाम लिखें</label><input id="personName" maxlength="40" placeholder="जैसे: राहुल"><button id="getGift">मेरा गिफ्ट प्राप्त करें 🎁</button><p class="note">नाम डालने पर आपको एक व्यक्तिगत डिजिटल शुभकामना कार्ड मिलेगा।</p></section>
+<section class="card gift" id="giftCard"><div class="emoji">🎉🎁</div><h2>बधाई हो, <span id="displayName"></span>!</h2><div class="giftText">आपके लिए ढेर सारी खुशियाँ, अच्छी सेहत और सफलता की शुभकामनाएँ। नया साल आपके जीवन में नई उम्मीदें और मुस्कान लेकर आए! ✨</div><div class="pill">आपका डिजिटल गिफ्ट तैयार है</div><button class="alt" id="shareGift">WhatsApp पर गिफ्ट शेयर करें</button></section>
+<section class="card"><h3 style="margin:0 0 8px;color:#ffdc82">अपने दोस्तों को भी भेजें</h3><p class="note">इस पेज का लिंक अपने दोस्तों और परिवार के साथ शेयर करें ताकि वे भी अपना व्यक्तिगत शुभकामना कार्ड बना सकें।</p><div class="sharelink" id="pageLink"></div><button class="dark" id="sharePage">WhatsApp पर लिंक शेयर करें</button><button class="dark" id="copyLink">लिंक कॉपी करें</button></section>
+<footer class="foot">यह एक स्वतंत्र डिजिटल शुभकामना कार्ड वेबसाइट है; BSES की आधिकारिक वेबसाइट नहीं। इसमें नकद राशि या भौतिक सामान का इनाम शामिल नहीं है।</footer>
+</main><script>
+const $=id=>document.getElementById(id);let name="";function pageUrl(){return location.href.split("#")[0]}$("pageLink").textContent=pageUrl();
+$("getGift").addEventListener("click",()=>{name=$("personName").value.trim();if(!name){alert("कृपया अपना नाम लिखें।");$("personName").focus();return;}$("displayName").textContent=name;$("giftCard").classList.add("visible");$("giftCard").scrollIntoView({behavior:"smooth",block:"nearest"});});
+$("shareGift").addEventListener("click",()=>{const msg=`${name} की ओर से आपके लिए नया साल मुबारक! 🎁 अपना शुभकामना कार्ड यहाँ बनाएं: ${pageUrl()}`;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");});
+$("sharePage").addEventListener("click",()=>{const msg=`यहाँ अपना New Year डिजिटल गिफ्ट कार्ड बनाएं: ${pageUrl()}`;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");});
+$("copyLink").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pageUrl());$("copyLink").textContent="लिंक कॉपी हो गया ✓";}catch(e){prompt("लिंक कॉपी करें:",pageUrl());}});
+</script></body></html>
